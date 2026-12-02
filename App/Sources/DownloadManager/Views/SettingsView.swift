@@ -291,6 +291,9 @@ struct VideoSettings: View {
                 if let m = installer.message { Text(m).font(.caption).foregroundStyle(.secondary) }
                 Text("yt-dlp and ffmpeg are bundled with the app. “Update” downloads the latest yt-dlp release from GitHub into Application Support and uses it instead of the bundled copy. Update when YouTube downloads stop working.")
                     .font(.caption).foregroundStyle(.secondary)
+                Toggle("Keep yt-dlp up to date automatically", isOn: $settings.autoUpdateYtDlp)
+                Text("Checks for a new yt-dlp release when the app starts and installs it before the next video download. Not used with a custom yt-dlp path.")
+                    .font(.caption).foregroundStyle(.secondary)
                 HStack {
                     TextField("Custom yt-dlp path (empty = bundled)", text: $settings.ytdlpPath)
                     Button("Choose…") { chooseYtDlp() }

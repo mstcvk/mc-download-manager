@@ -59,10 +59,90 @@ final class ToolInstaller: ObservableObject {
         }
     }
 
+    // MARK: - Automatic yt-dlp updates
+
+    /// Newest yt-dlp release tag seen on GitHub (e.g. "2025.11.12").
+    @Published var latestYtDlpVersion: String?
+    /// The latest-release check is in flight; video downloads wait for it.
+    private(set) var checkingLatestYtDlp = false
+    /// A newer yt-dlp exists than the copy the app manages; it is installed before the next video download.
+    private(set) var ytDlpUpdatePending = false
+    private var installingYtDlp = false
+    private var lastLatestCheck: Date?
+    private var ytDlpWaiters: [(updating: () -> Void, then: () -> Void)] = []
+
+    /// The yt-dlp this app keeps current: the bundled copy or the one in Application Support.
+    /// A custom path or a Homebrew/system install is left to its owner.
+    private static func managedYtDlpPath() -> String? {
+        let settings = AppSettings.shared
+        guard settings.autoUpdateYtDlp, settings.ytdlpPath.isEmpty,
+              let path = VideoDownloader.locateYtDlp(custom: "") else { return nil }
+        let bundled = VideoDownloader.helpersDirectory.appendingPathComponent("yt-dlp").path
+        return path == userYtDlpPath || path == bundled ? path : nil
+    }
+
+    /// Asks GitHub for the latest yt-dlp release and compares it with the managed copy.
+    /// Called at launch; downloads re-run it when the last answer is older than 12 hours.
+    func checkLatestYtDlp() {
+        guard !checkingLatestYtDlp, Self.managedYtDlpPath() != nil else { return }
+        checkingLatestYtDlp = true
+        // /releases/latest redirects to /releases/tag/<version>: no API rate limit, no JSON.
+        var req = URLRequest(url: URL(string: "https://github.com/yt-dlp/yt-dlp/releases/latest")!, timeoutInterval: 10)
+        req.httpMethod = "HEAD"
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        req.setValue(DownloadStore.defaultUserAgent, forHTTPHeaderField: "User-Agent")
+        URLSession.shared.dataTask(with: req) { [weak self] _, resp, _ in
+            guard let self else { return }
+            var latest: String?
+            if let url = resp?.url, url.pathComponents.dropLast().last == "tag" {
+                latest = url.lastPathComponent
+            }
+            let installed = Self.managedYtDlpPath().flatMap { self.version(of: $0) }
+            DispatchQueue.main.async {
+                self.checkingLatestYtDlp = false
+                if let latest {
+                    self.lastLatestCheck = Date()
+                    self.latestYtDlpVersion = latest
+                    self.ytDlpUpdatePending = installed.map { UpdateChecker.isNewer(latest, than: $0) } ?? false
+                }
+                self.processYtDlpWaiters()
+            }
+        }.resume()
+    }
+
+    /// True while a video download should wait: the update check or an update install is still running.
+    var shouldHoldVideoDownloads: Bool {
+        if lastLatestCheck.map({ Date().timeIntervalSince($0) > 12 * 3600 }) ?? false { checkLatestYtDlp() }
+        return checkingLatestYtDlp || installingYtDlp || ytDlpUpdatePending
+    }
+
+    /// Runs `then` once yt-dlp is current: waits for the running check, installs a pending update first.
+    /// A failed check or install doesn't block the download; it goes ahead with the existing copy.
+    /// `updating` is called when the update install starts, so the waiting download can say so.
+    func whenYtDlpCurrent(updating: @escaping () -> Void, then: @escaping () -> Void) {
+        ytDlpWaiters.append((updating, then))
+        processYtDlpWaiters()
+    }
+
+    private func processYtDlpWaiters() {
+        guard !ytDlpWaiters.isEmpty, !checkingLatestYtDlp, !busy else { return }
+        if ytDlpUpdatePending, Self.managedYtDlpPath() != nil {
+            ytDlpUpdatePending = false   // one attempt per check, so a failing install can't loop
+            ytDlpWaiters.forEach { $0.updating() }
+            installOrUpdateYtDlp { [weak self] _ in self?.processYtDlpWaiters() }
+            return
+        }
+        ytDlpUpdatePending = false
+        let waiting = ytDlpWaiters
+        ytDlpWaiters = []
+        waiting.forEach { $0.then() }
+    }
+
     /// Downloads yt-dlp_macos, verifies it runs, and installs it to Application Support.
     func installOrUpdateYtDlp(completion: @escaping (Result<String, Error>) -> Void) {
         guard !busy else { return }
         busy = true
+        installingYtDlp = true
         progress = 0
         message = String(localized: "Downloading yt-dlp…")
         let dl = SegmentedDownloader(configuration: .init(
@@ -233,18 +313,22 @@ final class ToolInstaller: ObservableObject {
             message = String(localized: "Install failed: \(e.localizedDescription)")
         }
         completion(r)
+        processYtDlpWaiters()   // a video download may have waited for the deno install to free `busy`
     }
 
     private func finish(_ r: Result<String, Error>, _ completion: (Result<String, Error>) -> Void) {
         busy = false
+        installingYtDlp = false
         progress = 0
         switch r {
         case .success(let v):
             installedVersion = v
+            if let latest = latestYtDlpVersion, !UpdateChecker.isNewer(latest, than: v) { ytDlpUpdatePending = false }
             message = String(localized: "yt-dlp \(v) installed.")
         case .failure(let e):
             message = String(localized: "Install failed: \(e.localizedDescription)")
         }
         completion(r)
+        processYtDlpWaiters()   // downloads that waited for a manual update from Settings
     }
 }

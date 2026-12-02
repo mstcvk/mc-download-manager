@@ -16,6 +16,7 @@ final class AppCore {
         AppDelegate.sharedStore = store
         ClipboardWatcher.shared.start(store: store, settings: settings)
         UpdateChecker.shared.start(store: store, settings: settings)
+        ToolInstaller.shared.checkLatestYtDlp()
     }
 }
 

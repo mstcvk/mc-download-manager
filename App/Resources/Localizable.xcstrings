@@ -3391,6 +3391,46 @@
           }
         }
       }
+    },
+    "Updating yt-dlp…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yt-dlp güncelleniyor…"
+          }
+        }
+      }
+    },
+    "Checking for yt-dlp updates…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yt-dlp güncellemesi denetleniyor…"
+          }
+        }
+      }
+    },
+    "Keep yt-dlp up to date automatically": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yt-dlp'yi otomatik olarak güncel tut"
+          }
+        }
+      }
+    },
+    "Checks for a new yt-dlp release when the app starts and installs it before the next video download. Not used with a custom yt-dlp path.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama açılırken yeni bir yt-dlp sürümü olup olmadığını denetler ve varsa bir sonraki video indirmesinden önce kurar. Özel bir yt-dlp yolu kullanılıyorsa devre dışıdır."
+          }
+        }
+      }
     }
   }
 }

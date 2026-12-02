@@ -31,6 +31,8 @@ final class AppSettings: ObservableObject {
     @Published var loginItemAutoRegistered: Bool { didSet { defaults.set(loginItemAutoRegistered, forKey: "loginItemAutoRegistered") } }
     /// The user chose “Don't ask again” on the deno install prompt for YouTube downloads.
     @Published var denoPromptSuppressed: Bool { didSet { defaults.set(denoPromptSuppressed, forKey: "denoPromptSuppressed") } }
+    /// Check for a newer yt-dlp at launch and install it before the next video download.
+    @Published var autoUpdateYtDlp: Bool { didSet { defaults.set(autoUpdateYtDlp, forKey: "autoUpdateYtDlp") } }
 
     /// Sites whose downloads stay in the browser (hosts without "www."; subdomains match too).
     @Published var browserOnlySites: [String] { didSet { defaults.set(browserOnlySites, forKey: "browserOnlySites") } }
@@ -78,6 +80,7 @@ final class AppSettings: ObservableObject {
         hideDockIcon = defaults.object(forKey: "hideDockIcon") as? Bool ?? true
         loginItemAutoRegistered = defaults.object(forKey: "loginItemAutoRegistered") as? Bool ?? false
         denoPromptSuppressed = defaults.object(forKey: "denoPromptSuppressed") as? Bool ?? false
+        autoUpdateYtDlp = defaults.object(forKey: "autoUpdateYtDlp") as? Bool ?? true
         browserOnlySites = defaults.stringArray(forKey: "browserOnlySites") ?? []
     }
 
