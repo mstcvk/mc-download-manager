@@ -90,7 +90,8 @@ struct ContentView: View {
                         .tag(SidebarItem.category(c))
                 }
             } label: {
-                Label("All", systemImage: "folder").font(.headline).tag(SidebarItem.all)
+                Label("All", systemImage: "folder").font(.headline)
+                    .badge(count(for: .all)).tag(SidebarItem.all)
             }
             Label("Finished", systemImage: "checkmark.circle").font(.headline)
                 .badge(count(for: .finished)).tag(SidebarItem.finished)

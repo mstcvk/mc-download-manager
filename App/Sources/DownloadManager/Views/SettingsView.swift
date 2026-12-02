@@ -6,14 +6,19 @@ struct SettingsView: View {
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var server: ServerController
 
+    @State private var tab = 0
+
     var body: some View {
-        TabView {
-            GeneralSettings().tabItem { Label("General", systemImage: "gear") }
-            FileTypesSettings().tabItem { Label("File Types", systemImage: "doc.badge.gearshape") }
-            BrowserSettings().tabItem { Label("Browser Extensions", systemImage: "puzzlepiece.extension") }
-            VideoSettings().tabItem { Label("Video", systemImage: "film") }
+        TabView(selection: $tab) {
+            GeneralSettings().tabItem { Label("General", systemImage: "gear") }.tag(0)
+            FileTypesSettings().tabItem { Label("File Types", systemImage: "doc.badge.gearshape") }.tag(1)
+            BrowserSettings().tabItem { Label("Browser Extensions", systemImage: "puzzlepiece.extension") }.tag(2)
+            VideoSettings().tabItem { Label("Video", systemImage: "film") }.tag(3)
         }
         .frame(width: 600, height: 520)
+        // Open on General every time instead of the tab used last.
+        .onAppear { tab = 0 }
+        .onDisappear { tab = 0 }
     }
 }
 

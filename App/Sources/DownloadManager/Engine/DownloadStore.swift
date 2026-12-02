@@ -64,6 +64,13 @@ final class DownloadStore: ObservableObject {
         return item.directory.appendingPathComponent(item.category.label, isDirectory: true)
     }
 
+    /// Changes where a download that has not started yet is saved.
+    func setDirectory(_ id: UUID, _ dir: URL) {
+        guard let i = index(of: id), items[i].state == .queued, items[i].receivedBytes == 0 else { return }
+        items[i].directory = dir
+        scheduleSave()
+    }
+
     func destinationURL(for item: DownloadItem) -> URL {
         destinationDirectory(for: item).appendingPathComponent(item.fileName)
     }
