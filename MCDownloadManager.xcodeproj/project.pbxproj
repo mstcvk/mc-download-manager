@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* TorrentDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* TorrentDownloader.swift */; };
 		05443FB97D1F5CE38328B6C6 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A3FF3731D800D3C74501F5F /* popup.html */; };
 		07792A4DCF88CF4FB361FDAD /* DownloadStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA232EBC90C29DD738F1E3E /* DownloadStore.swift */; };
+		0AE1D7541CC35B5B58E81AAA /* TorrentDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA36BFE8A7530FBFCFE0F650 /* TorrentDownloader.swift */; };
 		151B1283A95CE6C3744174FF /* SegmentedDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDA15CED2682BF59E18C3E09 /* SegmentedDownloader.swift */; };
 		194CA2E24934630B92414AA3 /* VideoDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B96EDDD486AAAA976EDFCDA /* VideoDownloader.swift */; };
 		1F58598C85BFBB7365AD168B /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = 59CEC5EB1D2E01C02E4ACE29 /* popup.css */; };
@@ -91,7 +91,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000002 /* TorrentDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorrentDownloader.swift; sourceTree = "<group>"; };
 		039A6DF1CFE03501E9B0A401 /* BrowserIntegration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserIntegration.swift; sourceTree = "<group>"; };
 		054B3261F9ECB1DD226D703B /* MCDownloadManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCDownloadManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		07140FDF4FFB084659EE61A2 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
@@ -130,6 +129,7 @@
 		F030B7DDEA243129E7D6EEB2 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		F6DBC764000EE3129062C866 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
 		F80F32ABE9D8C54ABFAABB01 /* CaptureTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTypes.swift; sourceTree = "<group>"; };
+		FA36BFE8A7530FBFCFE0F650 /* TorrentDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorrentDownloader.swift; sourceTree = "<group>"; };
 		FFA232EBC90C29DD738F1E3E /* DownloadStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -278,8 +278,8 @@
 				230F2774B9FFB8912976A4CD /* ClipboardWatcher.swift */,
 				FFA232EBC90C29DD738F1E3E /* DownloadStore.swift */,
 				CDA15CED2682BF59E18C3E09 /* SegmentedDownloader.swift */,
+				FA36BFE8A7530FBFCFE0F650 /* TorrentDownloader.swift */,
 				5B96EDDD486AAAA976EDFCDA /* VideoDownloader.swift */,
-				A10000000000000000000002 /* TorrentDownloader.swift */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -474,9 +474,9 @@
 				4ABFFD403AF2BD3F56116B71 /* SettingsView.swift in Sources */,
 				40DC3F42550855345276FA94 /* SiteLoginManager.swift in Sources */,
 				EA0BD54DF6C5AE59D386CDBB /* ToolInstaller.swift in Sources */,
+				0AE1D7541CC35B5B58E81AAA /* TorrentDownloader.swift in Sources */,
 				4F8297DE8356AAF844B0E183 /* UpdateChecker.swift in Sources */,
 				194CA2E24934630B92414AA3 /* VideoDownloader.swift in Sources */,
-				A10000000000000000000001 /* TorrentDownloader.swift in Sources */,
 				D9ECABE0BFCE0514E59109C3 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -540,7 +540,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
@@ -562,7 +562,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 1.5.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -681,7 +681,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
@@ -697,7 +697,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 1.5.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
